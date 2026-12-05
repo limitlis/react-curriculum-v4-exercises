@@ -97,12 +97,80 @@ export function surveyReducer(state, action) {
     case 'UPDATE_QUESTION_TEXT':
       // TODO: Implement this action
       console.log('TODO: Implement UPDATE_QUESTION_TEXT action');
-      return state;
+      return {
+        ...state,
+        ui: {
+          ...state.ui,
+          editingQuestionId: null,
+        },
+        questions: state.questions.map((q) =>
+          q.id === action.payload.questionId
+            ? { ...q, question: action.payload.newText }
+            : q
+        ),
+      };
 
     case 'DELETE_QUESTION':
       // TODO: Implement this action
       console.log('TODO: Implement DELETE_QUESTION action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.filter(
+          (question) => question.id !== action.payload.id
+        ),
+        ui: {
+          ...state.ui,
+          editingQuestionId: null,
+        },
+      };
+    case 'ADD_OPTION_TO_QUESTION':
+      return {
+        ...state,
+        questions: state.questions.map((q) =>
+          q.id === action.payload.questionId
+            ? { ...q, options: [...q.options, action.payload.optionText] }
+            : q
+        ),
+      };
+    case 'UPDATE_OPTION_TEXT':
+      return {
+        ...state,
+        ui: {
+          ...state.ui,
+        },
+        questions: state.questions.map((q) =>
+          q.id === action.payload.questionId
+            ? {
+                ...q,
+                options: q.options.map((op, index) =>
+                  index === action.payload.optionIndex
+                    ? action.payload.newText
+                    : op
+                ),
+              }
+            : q
+        ),
+      };
+
+    case 'DELETE_OPTION_FROM_QUESTION':
+      // TODO: Remove specific option from question
+      return {
+        ...state,
+        questions: state.questions.map((q) =>
+          q.id === action.payload.questionId
+            ? {
+                ...q,
+                options: q.options.filter((_op, index, options) => {
+                  // Ensure at least 2 options remain for multiple-choice questions
+                  if (options.length > 2) {
+                    return index !== action.payload.optionIndex;
+                  }
+                  return true;
+                }),
+              }
+            : q
+        ),
+      };
 
     default:
       return state;
