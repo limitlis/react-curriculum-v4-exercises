@@ -1,6 +1,7 @@
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export default function Header({ user }) {
+  const base = `http://localhost:5174/lessons/lesson-10`;
   // Active link styling helper
   const navLinkStyles = ({ isActive }) => ({
     fontWeight: isActive ? 700 : 400,
@@ -22,6 +23,17 @@ export default function Header({ user }) {
         >
           History API (MDN)
         </a>
+        <NavLink to={`${base}/`} end style={navLinkStyles}>
+          Home
+        </NavLink>
+        <NavLink to={`${base}/checkout`} style={navLinkStyles}>
+          Checkout
+        </NavLink>
+        {user?.isLoggedIn && (
+          <NavLink to={`${base}/account`} style={navLinkStyles}>
+            Account
+          </NavLink>
+        )}
       </nav>
 
       <div style={{ marginTop: 8 }}>
